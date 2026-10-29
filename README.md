@@ -34,11 +34,91 @@ Penjelasan lebih lengkap (termasuk kenapa strukturnya beda dari notebook) ada di
 
 ## Instalasi
 
-Pastikan Python 3.9+ sudah terpasang. Dari dalam folder ini, jalankan:
+Pastikan Python 3.10 atau 3.11 sudah terpasang (cek dengan `python3 --version` / `python --version`).
+
+> **Penting kalau folder project ini ada di dalam Google Drive, OneDrive, Dropbox, atau folder sync cloud lain:**
+> Jangan buat virtual environment (`venv`) di dalam folder yang disinkronisasi cloud. Proses sinkronisasi bisa merusak file binary Python (`.so` di Mac/Linux, `.pyd` di Windows) sehingga muncul error seperti:
+> ```
+> ImportError: dlopen(...): tried: '...' (section '__DATA/__thread_bss' has a zero-fill section type, but offset field is not zero)
+> ```
+> Solusinya: buat folder `venv` di **luar** folder yang disinkron cloud, misalnya di `~/venvs/<nama-project>` (Mac/Linux) atau `C:\venvs\<nama-project>` (Windows), lalu tetap jalankan `python`/`uvicorn`/`streamlit` dari dalam folder project seperti biasa. Kode project boleh tetap di Google Drive, yang tidak boleh hanya folder `venv`-nya.
+
+### Langkah-langkah (Mac/Linux)
 
 ```bash
+# 1. Masuk ke folder project
+cd "path/ke/churn-prediction-app"
+
+# 2. Buat virtual environment DI LUAR folder Google Drive
+python3 -m venv ~/venvs/churn-prediction-app
+
+# 3. Aktifkan venv
+source ~/venvs/churn-prediction-app/bin/activate
+
+# 4. Upgrade pip (opsional tapi disarankan)
+python -m pip install --upgrade pip
+
+# 5. Install semua dependency dengan versi yang sudah dikunci
 pip install -r requirements.txt
 ```
+
+Setiap kali mau menjalankan project ini lagi (sesi terminal baru), aktifkan dulu venv-nya:
+
+```bash
+source ~/venvs/churn-prediction-app/bin/activate
+```
+
+Untuk keluar dari venv:
+
+```bash
+deactivate
+```
+
+### Langkah-langkah (Windows - PowerShell)
+
+```powershell
+# 1. Masuk ke folder project
+cd "path\ke\churn-prediction-app"
+
+# 2. Buat virtual environment DI LUAR folder Google Drive/OneDrive
+python -m venv C:\venvs\churn-prediction-app
+
+# 3. Aktifkan venv
+C:\venvs\churn-prediction-app\Scripts\Activate.ps1
+
+# 4. Upgrade pip (opsional tapi disarankan)
+python -m pip install --upgrade pip
+
+# 5. Install semua dependency dengan versi yang sudah dikunci
+pip install -r requirements.txt
+```
+
+> Kalau PowerShell menolak menjalankan script aktivasi (`... is not digitally signed` atau error execution policy), jalankan sekali ini sebagai administrator, lalu ulangi langkah aktivasi:
+> ```powershell
+> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+> ```
+
+Setiap kali mau menjalankan project ini lagi:
+
+```powershell
+C:\venvs\churn-prediction-app\Scripts\Activate.ps1
+```
+
+Untuk keluar dari venv:
+
+```powershell
+deactivate
+```
+
+### Verifikasi instalasi
+
+Setelah `pip install -r requirements.txt` selesai, pastikan model bisa dimuat tanpa error:
+
+```bash
+python -c "import joblib; joblib.load('churn_model.pkl'); print('OK')"
+```
+
+Kalau muncul `OK`, environment sudah siap dipakai.
 
 ## Menjalankan FastAPI
 
@@ -83,6 +163,17 @@ Browser akan terbuka otomatis menampilkan form input data pelanggan dan hasil pr
 ## Troubleshooting
 
 Lihat dokumen `Panduan_Setup_dan_Troubleshooting_Sesi14.docx` di folder induk (`Batch 8/code/Sesi14_Model_Serving_dan_AI_Deployment/`) untuk panduan setup lengkap dan solusi masalah umum (port bentrok, module not found, model tidak ditemukan, dsb).
+
+### Error `ImportError: dlopen(...): ... zero-fill section ...` saat import scipy/scikit-learn
+
+Ini terjadi karena:
+1. Folder `venv` dibuat di dalam folder yang disinkron cloud (Google Drive/OneDrive/Dropbox) sehingga file binary-nya rusak saat sinkronisasi, dan/atau
+2. Versi `scipy` yang terpasang tidak kompatibel dengan versi macOS/Python yang dipakai.
+
+Solusi:
+1. Hapus venv yang lama, lalu buat ulang **di luar** folder cloud sesuai langkah di bagian [Instalasi](#instalasi).
+2. Pastikan `requirements.txt` dengan versi yang sudah dikunci dipakai (`pip install -r requirements.txt`), jangan install tanpa versi.
+3. Kalau error masih muncul, coba install ulang scipy saja: `pip install --force-reinstall scipy==1.14.1`.
 
 ## Konteks
 

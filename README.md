@@ -1,6 +1,6 @@
 # Churn Prediction App
 
-Contoh aplikasi model serving untuk Sesi 14 (Python Programming for AI - Batch 8). Model machine learning (prediksi customer churn) di-deploy jadi dua bentuk:
+Contoh aplikasi model serving untuk Sesi 14 (Python Programming for AI). Model machine learning (prediksi customer churn) di-deploy jadi dua bentuk:
 
 - **FastAPI** (`main.py`) - REST API dengan endpoint prediksi, otomatis punya dokumentasi interaktif (Swagger UI).
 - **Streamlit** (`app.py`) - antarmuka visual sederhana, tanpa perlu menulis HTML/CSS.
@@ -162,7 +162,7 @@ Browser akan terbuka otomatis menampilkan form input data pelanggan dan hasil pr
 
 ## Troubleshooting
 
-Lihat dokumen `Panduan_Setup_dan_Troubleshooting_Sesi14.docx` di folder induk (`Batch 8/code/Sesi14_Model_Serving_dan_AI_Deployment/`) untuk panduan setup lengkap dan solusi masalah umum (port bentrok, module not found, model tidak ditemukan, dsb).
+Lihat dokumen `Panduan_Setup_dan_Troubleshooting_Sesi14.docx` di folder induk (`Sesi14_Model_Serving_dan_AI_Deployment/`) untuk panduan setup lengkap dan solusi masalah umum (port bentrok, module not found, model tidak ditemukan, dsb).
 
 ### Error `ImportError: dlopen(...): ... zero-fill section ...` saat import scipy/scikit-learn
 
@@ -177,4 +177,4 @@ Solusi:
 
 ## Konteks
 
-Bagian dari materi Sesi 14 - Model Serving & AI Deployment, kurikulum Python Programming for AI Batch 8 (rubythalib.ai).
+Bagian dari materi Sesi 14 - Model Serving & AI Deployment, kurikulum Python Programming for AI (rubythalib.ai).
